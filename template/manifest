@@ -1,0 +1,16 @@
+appname                    = magpie
+version                    = 0.0.0
+display_name               = Magpie
+desc                       = 把已订阅的 Claude、ChatGPT、GitHub Copilot、Gemini、Grok 等套餐以及各类模型配额汇聚成一个本地 AI 网关，所有 AI Agent 都能共用；某个配额用尽时自动切换到下一个。Web 管理页端口 3430，网关端口 3425。
+platform                   = x86
+source                     = thirdparty
+maintainer                 = yetone
+maintainer_url             = https://github.com/yetone/magpie
+distributor                = __GITHUB_OWNER__
+distributor_url            = https://github.com/__GITHUB_OWNER__/fnapp
+os_min_version             = 1.0.0
+desktop_uidir              = ui
+desktop_applaunchname      = magpie.main
+service_port               = 3430
+checkport                  = true
+disable_authorization_path = true

@@ -1,0 +1,9 @@
+#!/bin/bash
+# 应用设置变更前：校验新密钥
+if [ -n "${wizard_web_key:-}" ]; then
+  if ! [[ "${wizard_web_key}" =~ ^[A-Za-z0-9._~-]{16,64}$ ]]; then
+    echo "Web 访问密钥需为 16-64 位，只能包含字母、数字和 - . _ ~" >&2
+    exit 1
+  fi
+fi
+exit 0

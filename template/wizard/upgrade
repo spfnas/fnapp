@@ -1,0 +1,11 @@
+[
+  {
+    "stepTitle": "升级 Magpie",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "升级会保留现有的配置、数据和 Web 访问密钥。点击「下一步」继续。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "stepTitle": "卸载 Magpie",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "将停止并卸载 Magpie。配置、密钥和用量等应用数据默认保留。"
+      },
+      {
+        "type": "switch",
+        "field": "wizard_delete_data",
+        "label": "同时删除应用数据",
+        "helpText": "开启后会删除配置、密钥与用量记录，无法恢复。"
+      }
+    ]
+  }
+]

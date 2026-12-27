@@ -1,0 +1,32 @@
+{
+  "schema_version": "2",
+  "source_info": {
+    "name": "fnapp",
+    "author": "spfnas",
+    "homepage": "https://github.com/spfnas/fnapp",
+    "description": "个人维护的飞牛 fnOS 第三方应用源"
+  },
+  "apps": {
+    "magpie": {
+      "display_name": "Magpie",
+      "desc": "把已订阅的 Claude、ChatGPT、GitHub Copilot、Gemini、Grok 等套餐以及各类模型配额汇聚成一个本地 AI 网关，所有 AI Agent 都能共用；某个配额用尽时自动切换到下一个。Web 管理页端口 3430，网关端口 3425。",
+      "platform": [
+        "all"
+      ],
+      "categories": [
+        "AI赋能",
+        "编程开发"
+      ],
+      "icon_url": "assets/icon-256.png",
+      "maintainer": "yetone",
+      "maintainer_url": "https://github.com/yetone/magpie",
+      "distributor": "spfnas",
+      "distributor_url": "https://github.com/spfnas/fnapp",
+      "run_as": "package",
+      "install_type": "",
+      "is_docker": false,
+      "service_port": "3430",
+      "releases": {}
+    }
+  }
+}

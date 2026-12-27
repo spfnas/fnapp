@@ -1,0 +1,186 @@
+name: Build magpie fpk
+
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    # 每 6 小时检查一次 yetone/magpie-releases 是否有新版本（UTC 时间）
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "上游版本号（如 0.1.7862）；留空 = 自动取上游最新"
+        required: false
+        default: ""
+      force:
+        description: "即使该版本已发布过也重新打包"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-magpie-fpk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve upstream version
+        id: resolve
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          INPUT_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          set -euo pipefail
+          V="${INPUT_VERSION:-}"
+          if [ -z "$V" ]; then
+            gh api "repos/yetone/magpie-releases/releases/latest" --jq .tag_name > /tmp/tag.txt
+            V="$(tr -d 'v[:space:]' < /tmp/tag.txt)"
+          else
+            V="${V#v}"
+          fi
+          test -n "$V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+          build="true"
+          if [ "${INPUT_FORCE}" != "true" ] && [ -f fnpack.json ]; then
+            if python3 - "$V" <<'PY'
+import json, sys
+v = sys.argv[1]
+try:
+    d = json.load(open("fnpack.json"))
+    sys.exit(0 if v in d["apps"]["magpie"]["releases"] else 1)
+except Exception:
+    sys.exit(1)
+PY
+            then
+              build="false"
+            fi
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "target version: $V, build: $build"
+
+      - name: Install fnpack
+        if: steps.resolve.outputs.build == 'true'
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /usr/local/bin/fnpack "https://static2.fnnas.com/fnpack/fnpack-1.3.4-linux-amd64"
+          chmod +x /usr/local/bin/fnpack
+          ls -l /usr/local/bin/fnpack
+
+      - name: Download magpie CLI binaries
+        if: steps.resolve.outputs.build == 'true'
+        env:
+          V: ${{ steps.resolve.outputs.version }}
+        run: |
+          set -euo pipefail
+          base="https://github.com/yetone/magpie-releases/releases/download/v${V}"
+          curl -fL --retry 3 -o /tmp/magpie-amd64 "${base}/magpie-cli-linux-amd64"
+          curl -fL --retry 3 -o /tmp/magpie-arm64 "${base}/magpie-cli-linux-arm64"
+          ls -lh /tmp/magpie-amd64 /tmp/magpie-arm64
+
+      - name: Build fpk (x86 + arm)
+        if: steps.resolve.outputs.build == 'true'
+        env:
+          V: ${{ steps.resolve.outputs.version }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          FNPACK: /usr/local/bin/fnpack
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          bash scripts/build-fpk.sh "$V" x86 /tmp/magpie-amd64 "dist/magpie-${V}-x86.fpk"
+          bash scripts/build-fpk.sh "$V" arm /tmp/magpie-arm64 "dist/magpie-${V}-arm.fpk"
+          ls -lh dist
+          sha256sum dist/*.fpk
+
+      - name: Fetch upstream release notes
+        if: steps.resolve.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ steps.resolve.outputs.version }}
+        run: |
+          set -euo pipefail
+          gh api "repos/yetone/magpie-releases/releases/tags/v${V}" > /tmp/upstream-release.json 2>/dev/null || echo '{}' > /tmp/upstream-release.json
+          python3 - <<'PY'
+import json, os
+try:
+    d = json.load(open('/tmp/upstream-release.json'))
+except Exception:
+    d = {}
+body = (d.get('body') or '').strip()
+if not body:
+    body = f"magpie {os.environ['V']}（上游没有提供更新说明）"
+open('/tmp/changelog.txt', 'w', encoding='utf-8').write(body[:4000])
+print(body[:200])
+PY
+
+      - name: Publish GitHub release
+        if: steps.resolve.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ steps.resolve.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="magpie-${V}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --title "magpie ${V}" --notes-file /tmp/changelog.txt
+          else
+            gh release edit "$tag" --notes-file /tmp/changelog.txt
+          fi
+          gh release upload "$tag" dist/*.fpk --clobber
+
+      - name: Update fnpack.json
+        if: steps.resolve.outputs.build == 'true'
+        env:
+          V: ${{ steps.resolve.outputs.version }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          python3 scripts/update_fnpack.py "$V" \
+            --owner "$GITHUB_OWNER" \
+            --changelog-file /tmp/changelog.txt \
+            --x86 "dist/magpie-${V}-x86.fpk" \
+            --arm "dist/magpie-${V}-arm.fpk"
+
+      - name: Prune old releases (keep those listed in fnpack.json)
+        if: steps.resolve.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release list --limit 100 --json tagName --jq '.[].tagName' | grep '^magpie-' | while read -r tag; do
+            ver="${tag#magpie-}"
+            if ! python3 - "$ver" <<'PY'
+import json, sys
+d = json.load(open("fnpack.json"))
+sys.exit(0 if sys.argv[1] in d["apps"]["magpie"]["releases"] else 1)
+PY
+            then
+              echo "deleting old release $tag"
+              gh release delete "$tag" --yes --cleanup-tag || true
+            fi
+          done
+
+      - name: Commit fnpack.json
+        if: steps.resolve.outputs.build == 'true'
+        env:
+          V: ${{ steps.resolve.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fnpack.json
+          if git diff --cached --quiet; then
+            echo "fnpack.json unchanged"
+          else
+            git commit -m "magpie ${V}"
+            git push
+          fi

@@ -1,0 +1,21 @@
+[
+  {
+    "stepTitle": "设置 Magpie 的 Web 访问密钥",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "Magpie 用这个密钥保护 Web 管理页（MAGPIE_WEB_KEY）：16 位以上，只能包含字母、数字和 - . _ ~。装好后在应用设置里也能查看和修改。首次登录可在浏览器访问 http://NAS地址:3430/?k=你的密钥。"
+      },
+      {
+        "type": "text",
+        "field": "wizard_web_key",
+        "label": "Web 访问密钥",
+        "initValue": "",
+        "rules": [
+          { "required": true, "message": "请填写 Web 访问密钥" },
+          { "pattern": "^[A-Za-z0-9._~-]{16,64}$", "message": "需为 16-64 位，只能包含字母、数字和 - . _ ~" }
+        ]
+      }
+    ]
+  }
+]

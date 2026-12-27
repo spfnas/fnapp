@@ -1,0 +1,23 @@
+#!/bin/bash
+# 应用设置变更后：保存新密钥并重启服务使其生效
+
+SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+if [ -n "${wizard_web_key:-}" ]; then
+  mkdir -p "${TRIM_PKGETC}"
+  umask 077
+  printf '%s' "${wizard_web_key}" > "${TRIM_PKGETC}/web_key"
+  chmod 600 "${TRIM_PKGETC}/web_key" 2>/dev/null || true
+  cat > "${TRIM_PKGVAR}/magpie-access.txt" <<TXT
+Magpie 访问信息
+Web 管理页: http://<NAS地址>:3430/?k=${wizard_web_key}
+网关地址:   http://<NAS地址>:3425  (或 http://<NAS地址>:3430)
+Web 访问密钥 (MAGPIE_WEB_KEY): ${wizard_web_key}
+
+密钥也可以在 应用中心 -> Magpie -> 应用设置 里查看和修改。
+TXT
+fi
+
+"${SELF_DIR}/main" stop >/dev/null 2>&1 || true
+"${SELF_DIR}/main" start >/dev/null 2>&1 || true
+exit 0

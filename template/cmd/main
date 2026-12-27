@@ -1,0 +1,130 @@
+#!/bin/bash
+#
+# magpie lifecycle: start / stop / status
+#
+
+LOG_FILE="${TRIM_PKGVAR}/info.log"
+PID_FILE="${TRIM_PKGVAR}/app.pid"
+KEY_FILE="${TRIM_PKGETC}/web_key"
+PORT="${TRIM_SERVICE_PORT:-3430}"
+GATEWAY_PORT="3425"
+
+log_msg() { echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "${LOG_FILE}"; }
+
+check_process() { [ -n "${1:-}" ] && kill -0 "$1" 2>/dev/null; }
+
+get_pid() {
+  [ -f "${PID_FILE}" ] && head -n 1 "${PID_FILE}" | tr -d '[:space:]'
+}
+
+status_process() {
+  pid="$(get_pid)"
+  if [ -n "${pid}" ] && check_process "${pid}"; then
+    return 0
+  fi
+  rm -f "${PID_FILE}"
+  return 1
+}
+
+find_bin() {
+  for p in "${TRIM_APPDEST}/app/magpie" "${TRIM_APPDEST}/magpie"; do
+    if [ -x "$p" ]; then echo "$p"; return 0; fi
+  done
+  return 1
+}
+
+read_key() {
+  if [ -s "${KEY_FILE}" ]; then
+    tr -d '\r\n' < "${KEY_FILE}"
+    return 0
+  fi
+  if [ -n "${wizard_web_key:-}" ]; then
+    mkdir -p "${TRIM_PKGETC}"
+    umask 077
+    printf '%s' "${wizard_web_key}" > "${KEY_FILE}"
+    printf '%s' "${wizard_web_key}"
+    return 0
+  fi
+  return 1
+}
+
+start_process() {
+  if status_process; then
+    log_msg "magpie is already running (pid $(get_pid))"
+    return 0
+  fi
+
+  bin="$(find_bin)"
+  if [ -z "${bin}" ]; then
+    log_msg "ERROR: magpie binary not found under ${TRIM_APPDEST}"
+    echo "未找到 magpie 程序文件"
+    return 1
+  fi
+
+  key="$(read_key)"
+  if [ -z "${key}" ]; then
+    log_msg "ERROR: MAGPIE_WEB_KEY is empty"
+    echo "缺少 Web 访问密钥，请在应用设置里填写"
+    return 1
+  fi
+
+  export HOME="${TRIM_PKGVAR}/home"
+  export XDG_CONFIG_HOME="${TRIM_PKGVAR}/config"
+  export XDG_CACHE_HOME="${TRIM_PKGVAR}/cache"
+  export XDG_STATE_HOME="${TRIM_PKGVAR}/state"
+  export XDG_DATA_HOME="${TRIM_PKGVAR}/share"
+  export MAGPIE_WEB_KEY="${key}"
+  export MAGPIE_ADDR="0.0.0.0:${GATEWAY_PORT}"
+  mkdir -p "${HOME}" "${XDG_CONFIG_HOME}" "${XDG_CACHE_HOME}" "${XDG_STATE_HOME}" "${XDG_DATA_HOME}"
+
+  log_msg "starting magpie: web 0.0.0.0:${PORT}, gateway 0.0.0.0:${GATEWAY_PORT}"
+  cd "${TRIM_APPDEST}" || true
+  nohup "${bin}" web --addr "0.0.0.0:${PORT}" --no-open >> "${LOG_FILE}" 2>&1 &
+  echo $! > "${PID_FILE}"
+
+  i=0
+  while [ $i -lt 20 ]; do
+    if ! status_process; then
+      log_msg "ERROR: magpie exited right after start"
+      echo "magpie 启动失败，详见应用日志"
+      return 1
+    fi
+    if (exec 3<>/dev/tcp/127.0.0.1/"${PORT}") 2>/dev/null; then
+      log_msg "magpie is listening on ${PORT}"
+      return 0
+    fi
+    sleep 1
+    i=$((i + 1))
+  done
+  log_msg "magpie started, port ${PORT} not confirmed within 20s"
+  return 0
+}
+
+stop_process() {
+  pid="$(get_pid)"
+  if [ -n "${pid}" ] && check_process "${pid}"; then
+    log_msg "stopping magpie (pid ${pid})"
+    kill -TERM "${pid}" 2>/dev/null || true
+    i=0
+    while [ $i -lt 10 ]; do
+      check_process "${pid}" || break
+      sleep 1
+      i=$((i + 1))
+    done
+    if check_process "${pid}"; then
+      kill -KILL "${pid}" 2>/dev/null || true
+    fi
+  fi
+  rm -f "${PID_FILE}"
+  return 0
+}
+
+case "${1:-}" in
+  start) start_process ;;
+  stop) stop_process ;;
+  status) status_process ;;
+  *)
+    echo "usage: $0 {start|stop|status}"
+    exit 2
+    ;;
+esac
