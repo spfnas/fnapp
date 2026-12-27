@@ -26,24 +26,7 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "3430",
-      "releases": {
-        "0.1.7864": {
-          "updated_at": "2026-12-28T00:34:34+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7864/magpie-0.1.7864-x86.fpk",
-              "sha256": "757b2c3950feaf29c791754ca00e35889aa35585a0bd4aee370cf4863007d6dc",
-              "size": 58172651
-            },
-            "arm": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7864/magpie-0.1.7864-arm.fpk",
-              "sha256": "0f7fdc2e1a6d5d947f2ecf523d7a198159d2a01efb31c8c9be282647295c1cac",
-              "size": 54222877
-            }
-          },
-          "changelog": "## Bug Fixes\n### Usage\n- On Windows, saving a log-v1.bin no longer causes old calls to disappear (#11709).\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to MissKisser, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 错误修复\n### 用量\n- 在 Windows 上，保存 log-v1.bin 不再导致旧调用消失（#11709）。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 MissKisser：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
-        }
-      }
+      "releases": {}
     }
   }
 }
