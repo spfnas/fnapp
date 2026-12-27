@@ -4,16 +4,15 @@
     "items": [
       {
         "type": "tips",
-        "helpText": "Web 访问密钥（MAGPIE_WEB_KEY）：16 位以上，只能包含字母、数字和 - . _ ~。修改后应用会自动重启生效。"
+        "helpText": "Web 访问密钥（MAGPIE_WEB_KEY）：16 位以上，只能包含字母、数字和 - . _ ~。留空表示保持当前密钥不变；填了新值后保存，应用会自动重启生效。"
       },
       {
         "type": "text",
         "field": "wizard_web_key",
-        "label": "Web 访问密钥",
+        "label": "Web 访问密钥（留空保持不变）",
         "initValue": "",
         "rules": [
-          { "required": true, "message": "请填写 Web 访问密钥" },
-          { "pattern": "^[A-Za-z0-9._~-]{16,64}$", "message": "需为 16-64 位，只能包含字母、数字和 - . _ ~" }
+          { "pattern": "^([A-Za-z0-9._~-]{16,64})?$", "message": "需为 16-64 位，只能包含字母、数字和 - . _ ~" }
         ]
       }
     ]

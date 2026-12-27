@@ -6,10 +6,18 @@
 LOG_FILE="${TRIM_PKGVAR}/info.log"
 PID_FILE="${TRIM_PKGVAR}/app.pid"
 KEY_FILE="${TRIM_PKGETC}/web_key"
+ACCESS_FILE="${TRIM_PKGVAR}/magpie-access.txt"
 PORT="${TRIM_SERVICE_PORT:-3430}"
 GATEWAY_PORT="3425"
 
 log_msg() { echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "${LOG_FILE}"; }
+
+fail_msg() {
+  echo "$1"
+  if [ -n "${TRIM_TEMP_LOGFILE:-}" ]; then
+    echo "$1" >> "${TRIM_TEMP_LOGFILE}" 2>/dev/null || true
+  fi
+}
 
 check_process() { [ -n "${1:-}" ] && kill -0 "$1" 2>/dev/null; }
 
@@ -33,19 +41,61 @@ find_bin() {
   return 1
 }
 
+gen_key() {
+  k="$(tr -dc 'A-Za-z0-9' < /dev/urandom 2>/dev/null | head -c 32)"
+  if [ "${#k}" -lt 16 ]; then
+    k="$(od -An -N16 -tx1 /dev/urandom 2>/dev/null | tr -d ' \n')"
+  fi
+  printf '%s' "$k"
+}
+
+save_key() {
+  mkdir -p "${TRIM_PKGETC}"
+  ( umask 077; printf '%s' "$1" > "${KEY_FILE}" ) 2>/dev/null || true
+  chmod 600 "${KEY_FILE}" 2>/dev/null || true
+}
+
+write_access() {
+  cat > "${ACCESS_FILE}" <<TXT
+Magpie 访问信息
+Web 管理页: http://<NAS地址>:${PORT}/?k=$1
+网关地址:   http://<NAS地址>:${GATEWAY_PORT}  (或 http://<NAS地址>:${PORT})
+Web 访问密钥 (MAGPIE_WEB_KEY): $1
+
+密钥也可以在 应用中心 -> Magpie -> 应用设置 里修改（留空表示保持不变）。
+TXT
+}
+
 read_key() {
   if [ -s "${KEY_FILE}" ]; then
-    tr -d '\r\n' < "${KEY_FILE}"
-    return 0
+    k="$(tr -d '\r\n' < "${KEY_FILE}")"
+    if [ -n "${k}" ]; then printf '%s' "${k}"; return 0; fi
   fi
   if [ -n "${wizard_web_key:-}" ]; then
-    mkdir -p "${TRIM_PKGETC}"
-    umask 077
-    printf '%s' "${wizard_web_key}" > "${KEY_FILE}"
+    save_key "${wizard_web_key}"
     printf '%s' "${wizard_web_key}"
     return 0
   fi
-  return 1
+  # 没有向导值也没有存过：自动生成一个 32 位随机密钥
+  k="$(gen_key)"
+  save_key "${k}"
+  log_msg "no web key found, generated a new one"
+  printf '%s' "${k}"
+  return 0
+}
+
+
+render_ui_config() {
+  # fnOS 不会替换 ui/config 里的 ${wizard_web_key}，由脚本在启动时把真实密钥写进去
+  ui_cfg="${TRIM_APPDEST}/ui/config"
+  tpl="${TRIM_PKGVAR}/ui-config.tpl"
+  [ -f "${ui_cfg}" ] || return 0
+  if [ ! -f "${tpl}" ] && grep -q 'wizard_web_key' "${ui_cfg}" 2>/dev/null; then
+    cp "${ui_cfg}" "${tpl}" 2>/dev/null || true
+  fi
+  if [ -f "${tpl}" ]; then
+    sed "s/\${wizard_web_key}/$1/g" "${tpl}" > "${ui_cfg}.new" 2>/dev/null && mv "${ui_cfg}.new" "${ui_cfg}" 2>/dev/null || rm -f "${ui_cfg}.new"
+  fi
 }
 
 start_process() {
@@ -57,16 +107,18 @@ start_process() {
   bin="$(find_bin)"
   if [ -z "${bin}" ]; then
     log_msg "ERROR: magpie binary not found under ${TRIM_APPDEST}"
-    echo "未找到 magpie 程序文件"
+    fail_msg "未找到 magpie 程序文件（${TRIM_APPDEST}）"
     return 1
   fi
 
   key="$(read_key)"
   if [ -z "${key}" ]; then
-    log_msg "ERROR: MAGPIE_WEB_KEY is empty"
-    echo "缺少 Web 访问密钥，请在应用设置里填写"
+    log_msg "ERROR: failed to obtain MAGPIE_WEB_KEY"
+    fail_msg "无法生成 Web 访问密钥"
     return 1
   fi
+  write_access "${key}"
+  render_ui_config "${key}"
 
   export HOME="${TRIM_PKGVAR}/home"
   export XDG_CONFIG_HOME="${TRIM_PKGVAR}/config"
@@ -78,6 +130,7 @@ start_process() {
   mkdir -p "${HOME}" "${XDG_CONFIG_HOME}" "${XDG_CACHE_HOME}" "${XDG_STATE_HOME}" "${XDG_DATA_HOME}"
 
   log_msg "starting magpie: web 0.0.0.0:${PORT}, gateway 0.0.0.0:${GATEWAY_PORT}"
+  log_msg "web ui link: http://<NAS>:${PORT}/?k=${key}"
   cd "${TRIM_APPDEST}" || true
   nohup "${bin}" web --addr "0.0.0.0:${PORT}" --no-open >> "${LOG_FILE}" 2>&1 &
   echo $! > "${PID_FILE}"
@@ -86,7 +139,7 @@ start_process() {
   while [ $i -lt 20 ]; do
     if ! status_process; then
       log_msg "ERROR: magpie exited right after start"
-      echo "magpie 启动失败，详见应用日志"
+      fail_msg "magpie 启动失败，详见应用日志"
       return 1
     fi
     if (exec 3<>/dev/tcp/127.0.0.1/"${PORT}") 2>/dev/null; then
