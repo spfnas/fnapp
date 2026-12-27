@@ -52,16 +52,7 @@ jobs:
 
           build="true"
           if [ "${INPUT_FORCE}" != "true" ] && [ -f fnpack.json ]; then
-            if python3 - "$V" <<'PY'
-import json, sys
-v = sys.argv[1]
-try:
-    d = json.load(open("fnpack.json"))
-    sys.exit(0 if v in d["apps"]["magpie"]["releases"] else 1)
-except Exception:
-    sys.exit(1)
-PY
-            then
+            if python3 -c 'import json,sys; d=json.load(open("fnpack.json")); sys.exit(0 if sys.argv[1] in d["apps"]["magpie"]["releases"] else 1)' "$V" 2>/dev/null; then
               build="false"
             fi
           fi
@@ -109,18 +100,18 @@ PY
         run: |
           set -euo pipefail
           gh api "repos/yetone/magpie-releases/releases/tags/v${V}" > /tmp/upstream-release.json 2>/dev/null || echo '{}' > /tmp/upstream-release.json
-          python3 - <<'PY'
-import json, os
-try:
-    d = json.load(open('/tmp/upstream-release.json'))
-except Exception:
-    d = {}
-body = (d.get('body') or '').strip()
-if not body:
-    body = f"magpie {os.environ['V']}（上游没有提供更新说明）"
-open('/tmp/changelog.txt', 'w', encoding='utf-8').write(body[:4000])
-print(body[:200])
-PY
+          python3 -c '
+          import json, os
+          try:
+              d = json.load(open("/tmp/upstream-release.json"))
+          except Exception:
+              d = {}
+          body = (d.get("body") or "").strip()
+          if not body:
+              body = "magpie " + os.environ["V"] + "（上游没有提供更新说明）"
+          open("/tmp/changelog.txt", "w", encoding="utf-8").write(body[:4000])
+          print(body[:200])
+          '
 
       - name: Publish GitHub release
         if: steps.resolve.outputs.build == 'true'
@@ -158,12 +149,7 @@ PY
           set -euo pipefail
           gh release list --limit 100 --json tagName --jq '.[].tagName' | grep '^magpie-' | while read -r tag; do
             ver="${tag#magpie-}"
-            if ! python3 - "$ver" <<'PY'
-import json, sys
-d = json.load(open("fnpack.json"))
-sys.exit(0 if sys.argv[1] in d["apps"]["magpie"]["releases"] else 1)
-PY
-            then
+            if ! python3 -c 'import json,sys; d=json.load(open("fnpack.json")); sys.exit(0 if sys.argv[1] in d["apps"]["magpie"]["releases"] else 1)' "$ver" 2>/dev/null; then
               echo "deleting old release $tag"
               gh release delete "$tag" --yes --cleanup-tag || true
             fi
