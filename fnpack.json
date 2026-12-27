@@ -26,7 +26,24 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "3430",
-      "releases": {}
+      "releases": {
+        "0.1.7864": {
+          "updated_at": "2026-12-28T01:04:16+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7864/magpie-0.1.7864-x86.fpk",
+              "sha256": "6db3028edde165a4c758d54beda6fb410f1ce60e688a9ed8e3e774aecade5675",
+              "size": 58173381
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7864/magpie-0.1.7864-arm.fpk",
+              "sha256": "8fa3ee05d2c443ea6952a6ad2294cb62cde0748353dea33e83897bd30b758312",
+              "size": 54223687
+            }
+          },
+          "changelog": "## Bug Fixes\n### Usage\n- On Windows, after magpie had been running for a long time, older days in Usage could show as empty or far too low. The usage log itself was never damaged: after this update the numbers come back by themselves (yetone/magpie#11709, likely also yetone/magpie#11701).\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to MissKisser, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 错误修复\n### 用量\n- 在 Windows 上，magpie 长时间运行后，「用量」里较早的日子可能显示为空，或比实际少很多。用量记录本身没有损坏：更新后数字会自己恢复（yetone/magpie#11709，yetone/magpie#11701 很可能也是同一个问题）。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 MissKisser：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
+        }
+      }
     }
   }
 }
