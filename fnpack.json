@@ -26,7 +26,24 @@
       "install_type": "",
       "is_docker": false,
       "service_port": "3430",
-      "releases": {}
+      "releases": {
+        "0.1.7897": {
+          "updated_at": "2026-12-28T08:44:48+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7897/magpie-0.1.7897-x86.fpk",
+              "sha256": "7f9eb4b3bebcc4835ea8a3c6108997095c983315697babbf32f337a53e2106f1",
+              "size": 58152558
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7897/magpie-0.1.7897-arm.fpk",
+              "sha256": "3a4b9d8e413d403265b17fd6cfabd451fc8701ef7663601332b572e1b629ba01",
+              "size": 54201685
+            }
+          },
+          "changelog": "## Performance\n\n**The main window takes about 3 MB (4%) less memory for as long as it is open.**\n\nmagpie's window is one web page that holds every page of the sidebar. Until now it read the styles of all of them when it opened, and the browser engine keeps every style it was given until the window is closed. The styles that only Routing, the Library, Masking, Sessions or Skydive use, a third of them all, are now read when you first open that page.\n\n| | Before (v0.1.7885) | After (v0.1.7897) | Change |\n| --- | --- | --- | --- |\n| Memory of the window's process 5 s after it opens | 60.3 MB | 57.5 MB | −5% |\n| The same 35 s after, once it has settled | 65.3 MB | 62.4 MB | −4% |\n| Its memory once Routing was opened | 69.9 MB | 68.0 MB | −3% |\n| Styles read when the window opens | 950 KB | 625 KB | −34% |\n\nYou gain the most if you leave the window open on Agents, Providers, Usage or Settings. Opening Routing or the Library reads that page's styles once, and even then the window stays about 2 MB below the old version. The settled numbers hardly move between runs. The number just after opening moves more, so take it as an average. CPU time to open the window is about the same (0.48 s before, 0.46 s now).\n\nWhat the window shows stays the same: on all seven pages of the sidebar, every word and every element's styles were compared with v0.1.7885's and match.\n\nAverages of 13 openings of each version, the two versions taking turns, on an Apple M4 Pro with a copy of real data. Measured on macOS; Windows and Linux get the same files but weren't measured.\n\n## Improvements\n### Interface\n- The window now loads the page's stylesheet as soon as it opens, so pages appear with their intended styling.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 性能\n\n**主窗口开着时一直少占大约 3 MB 内存（4%）。**\n\nmagpie 的窗口其实是一个网页，侧栏里的每一页都在里面。以前一打开窗口，就会把所有页的样式全部读进来，而浏览器内核会把读过的样式一直留在内存里，直到窗口关闭。现在，只有路由、资源库、脱敏、会话、Skydive 这几页自己用的样式（占全部的三分之一），等你第一次打开那一页时才读。\n\n| | 之前（v0.1.7885） | 现在（v0.1.7897） | 变化 |\n| --- | --- | --- | --- |\n| 打开 5 秒后，窗口进程的内存 | 60.3 MB | 57.5 MB | −5% |\n| 打开 35 秒后，稳定下来的内存 | 65.3 MB | 62.4 MB | −4% |\n| 打开路由页之后的内存 | 69.9 MB | 68.0 MB | −3% |\n| 打开窗口时读的样式 | 950 KB | 625 KB | −34% |\n\n如果窗口平时停在 Agents、供应商、用量或设置，省得最多。打开路由或资源库时会读一次那一页的样式，之后窗口仍比旧版少占大约 2 MB。稳定后的数字每次测都差不多；刚打开时的数字波动大一些，请当平均值看。打开窗口用的 CPU 时间基本没变（之前 0.48 秒，现在 0.46 秒）。\n\n窗口显示的内容没有变化：侧栏的七个页面，每个词、每个元素的样式都和 v0.1.7885 逐一比对过，完全一致。\n\n每个版本各打开 13 次取平均值，两个版本轮流测，机器是 Apple M4 Pro，用的是真实数据的副本。在 macOS 上测的；Windows 和 Linux 用的是同样的文件，但没有单独测。\n\n## 改进\n### 界面\n- 窗口现在一打开就加载页面的样式表，因此页面会以预期的样式显示。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
+        }
+      }
     }
   }
 }
