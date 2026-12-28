@@ -1,5 +1,5 @@
 #!/bin/bash
-# 安装完成：保存 Web 访问密钥（没填就自动生成一个），把真实密钥写进 ui/config，并留一份访问说明
+# 安装完成：保存 Web 访问密钥（没填就自动生成一个），并留一份访问说明
 
 mkdir -p "${TRIM_PKGETC}" "${TRIM_PKGVAR}"
 
@@ -14,17 +14,11 @@ fi
 ( umask 077; printf '%s' "${key}" > "${TRIM_PKGETC}/web_key" ) 2>/dev/null || true
 chmod 600 "${TRIM_PKGETC}/web_key" 2>/dev/null || true
 
-# fnOS 不会替换 ui/config 里的 ${wizard_web_key}，这里直接换成真实密钥，桌面图标/应用中心「打开」就能直接进
-ui_cfg="${TRIM_APPDEST}/ui/config"
-if [ -f "${ui_cfg}" ] && grep -q 'wizard_web_key' "${ui_cfg}" 2>/dev/null; then
-  cp "${ui_cfg}" "${TRIM_PKGVAR}/ui-config.tpl" 2>/dev/null || true
-  sed "s/\${wizard_web_key}/${key}/g" "${ui_cfg}" > "${ui_cfg}.new" 2>/dev/null && mv "${ui_cfg}.new" "${ui_cfg}" 2>/dev/null || rm -f "${ui_cfg}.new"
-fi
-
 cat > "${TRIM_PKGVAR}/magpie-access.txt" <<TXT
 Magpie 访问信息
-Web 管理页: http://<NAS地址>:3430/?k=${key}
-网关地址:   http://<NAS地址>:3425  (或 http://<NAS地址>:3430)
+Web 管理页: http://<NAS地址>:3430/  （点桌面图标或应用中心「打开」会自动带上密钥）
+直连链接:   http://<NAS地址>:3430/?k=${key}
+网关地址:   http://<NAS地址>:3425
 Web 访问密钥 (MAGPIE_WEB_KEY): ${key}
 
 密钥也可以在 应用中心 -> Magpie -> 应用设置 里修改（留空表示保持不变）。

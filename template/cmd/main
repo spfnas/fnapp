@@ -8,6 +8,7 @@ PID_FILE="${TRIM_PKGVAR}/app.pid"
 KEY_FILE="${TRIM_PKGETC}/web_key"
 ACCESS_FILE="${TRIM_PKGVAR}/magpie-access.txt"
 PORT="${TRIM_SERVICE_PORT:-3430}"
+WEB_PORT="3431"
 GATEWAY_PORT="3425"
 
 log_msg() { echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "${LOG_FILE}"; }
@@ -21,13 +22,16 @@ fail_msg() {
 
 check_process() { [ -n "${1:-}" ] && kill -0 "$1" 2>/dev/null; }
 
-get_pid() {
-  [ -f "${PID_FILE}" ] && head -n 1 "${PID_FILE}" | tr -d '[:space:]'
-}
-
 status_process() {
-  pid="$(get_pid)"
-  if [ -n "${pid}" ] && check_process "${pid}"; then
+  [ -s "${PID_FILE}" ] || return 1
+  n=0
+  dead=0
+  while IFS= read -r p; do
+    [ -n "${p}" ] || continue
+    n=$((n + 1))
+    if ! check_process "${p}"; then dead=1; fi
+  done < "${PID_FILE}"
+  if [ "${n}" -gt 0 ] && [ "${dead}" -eq 0 ]; then
     return 0
   fi
   rm -f "${PID_FILE}"
@@ -58,8 +62,10 @@ save_key() {
 write_access() {
   cat > "${ACCESS_FILE}" <<TXT
 Magpie 访问信息
-Web 管理页: http://<NAS地址>:${PORT}/?k=$1
-网关地址:   http://<NAS地址>:${GATEWAY_PORT}  (或 http://<NAS地址>:${PORT})
+Web 管理页: http://<NAS地址>:${PORT}/  （点桌面图标或应用中心「打开」会自动带上密钥）
+直连链接:   http://<NAS地址>:${PORT}/?k=$1
+网关地址:   http://<NAS地址>:${GATEWAY_PORT}
+
 Web 访问密钥 (MAGPIE_WEB_KEY): $1
 
 密钥也可以在 应用中心 -> Magpie -> 应用设置 里修改（留空表示保持不变）。
@@ -84,23 +90,9 @@ read_key() {
   return 0
 }
 
-
-render_ui_config() {
-  # fnOS 不会替换 ui/config 里的 ${wizard_web_key}，由脚本在启动时把真实密钥写进去
-  ui_cfg="${TRIM_APPDEST}/ui/config"
-  tpl="${TRIM_PKGVAR}/ui-config.tpl"
-  [ -f "${ui_cfg}" ] || return 0
-  if [ ! -f "${tpl}" ] && grep -q 'wizard_web_key' "${ui_cfg}" 2>/dev/null; then
-    cp "${ui_cfg}" "${tpl}" 2>/dev/null || true
-  fi
-  if [ -f "${tpl}" ]; then
-    sed "s/\${wizard_web_key}/$1/g" "${tpl}" > "${ui_cfg}.new" 2>/dev/null && mv "${ui_cfg}.new" "${ui_cfg}" 2>/dev/null || rm -f "${ui_cfg}.new"
-  fi
-}
-
 start_process() {
   if status_process; then
-    log_msg "magpie is already running (pid $(get_pid))"
+    log_msg "magpie is already running (pids: $(tr '\n' ' ' < "${PID_FILE}"))"
     return 0
   fi
 
@@ -118,7 +110,8 @@ start_process() {
     return 1
   fi
   write_access "${key}"
-  render_ui_config "${key}"
+  # 旧版留在 var 里的 ui-config 模板不再使用，清掉免得误导
+  rm -f "${TRIM_PKGVAR}/ui-config.tpl"
 
   export HOME="${TRIM_PKGVAR}/home"
   export XDG_CONFIG_HOME="${TRIM_PKGVAR}/config"
@@ -129,11 +122,21 @@ start_process() {
   export MAGPIE_ADDR="0.0.0.0:${GATEWAY_PORT}"
   mkdir -p "${HOME}" "${XDG_CONFIG_HOME}" "${XDG_CACHE_HOME}" "${XDG_STATE_HOME}" "${XDG_DATA_HOME}"
 
-  log_msg "starting magpie: web 0.0.0.0:${PORT}, gateway 0.0.0.0:${GATEWAY_PORT}"
-  log_msg "web ui link: http://<NAS>:${PORT}/?k=${key}"
   cd "${TRIM_APPDEST}" || true
-  nohup "${bin}" web --addr "0.0.0.0:${PORT}" --no-open >> "${LOG_FILE}" 2>&1 &
-  echo $! > "${PID_FILE}"
+  : > "${PID_FILE}"
+
+  if command -v python3 >/dev/null 2>&1 && [ -f "${TRIM_APPDEST}/app/webwrap.py" ]; then
+    log_msg "starting magpie: web 127.0.0.1:${WEB_PORT}, gateway 0.0.0.0:${GATEWAY_PORT}, wrapper 0.0.0.0:${PORT}"
+    log_msg "web ui link: http://<NAS>:${PORT}/?k=${key}"
+    nohup "${bin}" web --addr "127.0.0.1:${WEB_PORT}" --no-open >> "${LOG_FILE}" 2>&1 &
+    echo "$!" > "${PID_FILE}"
+    nohup python3 "${TRIM_APPDEST}/app/webwrap.py" --listen "0.0.0.0:${PORT}" --backend "127.0.0.1:${WEB_PORT}" --key "${key}" >> "${LOG_FILE}" 2>&1 &
+    echo "$!" >> "${PID_FILE}"
+  else
+    log_msg "python3/webwrap.py unavailable, starting magpie directly on ${PORT} (desktop icon key redirect disabled)"
+    nohup "${bin}" web --addr "0.0.0.0:${PORT}" --no-open >> "${LOG_FILE}" 2>&1 &
+    echo "$!" > "${PID_FILE}"
+  fi
 
   i=0
   while [ $i -lt 20 ]; do
@@ -154,19 +157,29 @@ start_process() {
 }
 
 stop_process() {
-  pid="$(get_pid)"
-  if [ -n "${pid}" ] && check_process "${pid}"; then
-    log_msg "stopping magpie (pid ${pid})"
-    kill -TERM "${pid}" 2>/dev/null || true
+  if [ -s "${PID_FILE}" ]; then
+    while IFS= read -r p; do
+      [ -n "${p}" ] || continue
+      if check_process "${p}"; then
+        log_msg "stopping pid ${p}"
+        kill -TERM "${p}" 2>/dev/null || true
+      fi
+    done < "${PID_FILE}"
     i=0
     while [ $i -lt 10 ]; do
-      check_process "${pid}" || break
+      alive=0
+      while IFS= read -r p; do
+        [ -n "${p}" ] || continue
+        check_process "${p}" && alive=1
+      done < "${PID_FILE}"
+      [ "${alive}" -eq 0 ] && break
       sleep 1
       i=$((i + 1))
     done
-    if check_process "${pid}"; then
-      kill -KILL "${pid}" 2>/dev/null || true
-    fi
+    while IFS= read -r p; do
+      [ -n "${p}" ] || continue
+      if check_process "${p}"; then kill -KILL "${p}" 2>/dev/null || true; fi
+    done < "${PID_FILE}"
   fi
   rm -f "${PID_FILE}"
   return 0
