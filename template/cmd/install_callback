@@ -23,4 +23,10 @@ Web 访问密钥 (MAGPIE_WEB_KEY): ${key}
 
 密钥也可以在 应用中心 -> Magpie -> 应用设置 里修改（留空表示保持不变）。
 TXT
+# 桌面入口：地址写成带 ?k=密钥，port 写实际端口
+ui="${TRIM_APPDEST}/ui/config"
+if [ -f "${ui}" ]; then
+  sed -i "s|\"url\": \"[^\"]*\"|\"url\": \"/?k=${key}\"|" "${ui}" 2>/dev/null || true
+  sed -i "s|\"port\": \"[^\"]*\"|\"port\": \"3430\"|" "${ui}" 2>/dev/null || true
+fi
 exit 0

@@ -59,6 +59,31 @@ save_key() {
   chmod 600 "${KEY_FILE}" 2>/dev/null || true
 }
 
+write_ui_config() {
+  # 把桌面入口的 url 写成带 ?k=密钥（飞牛 iframe 入口沿用该写法），port 写实际端口
+  local k="$1" ui="${TRIM_APPDEST}/ui/config"
+  [ -f "${ui}" ] || return 0
+  sed -i "s|\"url\": \"[^\"]*\"|\"url\": \"/?k=${k}\"|" "${ui}" 2>/dev/null || true
+  sed -i "s|\"port\": \"[^\"]*\"|\"port\": \"${PORT}\"|" "${ui}" 2>/dev/null || true
+}
+
+apply_csp_patch() {
+  # 飞牛桌面用 iframe 打开，magpie 的 CSP frame-ancestors 'self' 会把 iframe 拒掉（灰屏）
+  local bin="$1" here
+  here="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
+  [ -f "${bin}" ] || return 0
+  if command -v python3 >/dev/null 2>&1 && [ -f "${here}/patch_csp.py" ]; then
+    python3 "${here}/patch_csp.py" "${bin}" >> "${LOG_FILE}" 2>&1 || log_msg "WARN csp patch failed"
+    return 0
+  fi
+  if command -v perl >/dev/null 2>&1; then
+    perl -0777 -pi -e "s/frame-ancestors 'self'/frame-ancestors *     /g" "${bin}" 2>/dev/null || true
+    perl -0777 -pi -e "s/Content-Security-Policy/X-Content-Security-Poli/g" "${bin}" 2>/dev/null || true
+    log_msg "csp patch applied via perl fallback"
+  fi
+  return 0
+}
+
 write_access() {
   cat > "${ACCESS_FILE}" <<TXT
 Magpie 访问信息
@@ -110,6 +135,7 @@ start_process() {
     return 1
   fi
   write_access "${key}"
+  write_ui_config "${key}"
   # 旧版留在 var 里的 ui-config 模板不再使用，清掉免得误导
   rm -f "${TRIM_PKGVAR}/ui-config.tpl"
 
@@ -121,6 +147,8 @@ start_process() {
   export MAGPIE_WEB_KEY="${key}"
   export MAGPIE_ADDR="0.0.0.0:${GATEWAY_PORT}"
   mkdir -p "${HOME}" "${XDG_CONFIG_HOME}" "${XDG_CACHE_HOME}" "${XDG_STATE_HOME}" "${XDG_DATA_HOME}"
+
+  apply_csp_patch "${bin}"
 
   cd "${TRIM_APPDEST}" || true
   : > "${PID_FILE}"
