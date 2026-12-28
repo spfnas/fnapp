@@ -58,6 +58,22 @@
             }
           },
           "changelog": "## Features\n### Library\n- Added skills or MCP servers can now be removed from their sheet in Discover.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to KkitHello31319, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 新功能\n### 资源库\n- 新增技能或 MCP 服务器现在可以从 Discover 中的对应面板里移除。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 KkitHello31319：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
+        },
+        "0.1.7932": {
+          "updated_at": "2026-12-29T06:37:17+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7932/magpie-0.1.7932-x86.fpk",
+              "sha256": "4ad67e7910c982015ecb25e6d351de277ecae306117aad7bd4ab5a8b0d962465",
+              "size": 58243781
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7932/magpie-0.1.7932-arm.fpk",
+              "sha256": "c5c5411308dedf862415057cabcee14dcc9b36bf32811136ac842d91eb55fc08",
+              "size": 54270627
+            }
+          },
+          "changelog": "## Bug Fixes\n### Routing\n- An answer from a provider or an MCP server that the gateway passes on as it came can no longer run as a page of the gateway's own. A web page could open such an address on this computer, and a provider or MCP server that answered with a page of its own could then use the gateway without a key.\n- A web page listed under the allowed origins can read a provider's native API answers through the gateway again; the provider's own cross-origin header used to replace the gateway's.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 错误修复\n### 路由\n- 供应商或 MCP 服务器的响应经网关原样传递时，不能再作为网关自己的页面运行。此前网页可以打开本机网关上的这类地址，如果供应商或 MCP 服务器返回的是它自己写的网页，其中的脚本就能不用密钥使用网关。\n- 已加入允许来源的网页又能通过网关读取供应商原生 API 的响应了；此前供应商自己的跨域响应头会覆盖网关的。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
         }
       }
     }
