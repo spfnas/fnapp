@@ -27,22 +27,6 @@
       "is_docker": false,
       "service_port": "3430",
       "releases": {
-        "0.1.7906": {
-          "updated_at": "2026-12-28T14:51:40+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7906/magpie-0.1.7906-x86.fpk",
-              "sha256": "51308cf16850aab4594d4beb5184b5c1c0ac7689f4ca1c2a1c327e301a4f3a1b",
-              "size": 58172510
-            },
-            "arm": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7906/magpie-0.1.7906-arm.fpk",
-              "sha256": "dbbca2f650096c6a9a9fccac7b7a323a3ef7a508755b0cfd0c99260bb7c39163",
-              "size": 54213451
-            }
-          },
-          "changelog": "## Features\n### Library\n- Added skills or MCP servers can now be removed from their sheet in Discover.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to KkitHello31319, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 新功能\n### 资源库\n- 新增技能或 MCP 服务器现在可以从 Discover 中的对应面板里移除。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 KkitHello31319：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
-        },
         "0.1.7932": {
           "updated_at": "2026-12-29T06:37:17+08:00",
           "packages": {
@@ -74,6 +58,22 @@
             }
           },
           "changelog": "## Bug Fixes\n### Routing\n- The gateway now joins a turn split over multiple messages without duplicating text.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 错误修复\n### 路由\n- 网关现在可以合并分散在多条消息中的轮次，而不会重复文本。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
+        },
+        "0.1.8018": {
+          "updated_at": "2026-12-30T04:05:49+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8018/magpie-0.1.8018-x86.fpk",
+              "sha256": "f27a1973a5f4a155ab9e266be9d45ee01c0f8fafddd89227781476098dae89a3",
+              "size": 58449357
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8018/magpie-0.1.8018-arm.fpk",
+              "sha256": "4f8bedb55ea202f2d491b177e655aaae3f3e148c5f8e2485cc15f076339bd8f8",
+              "size": 54461374
+            }
+          },
+          "changelog": "## Bug Fixes\n### Routing\n- magpie and the agents now stay in sight when routes leave a tall stage, and a group's heading shows its model count.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to QingLong-C, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 错误修复\n### 路由\n- magpie 和智能体现在会在路线离开较高的舞台时保持可见，并且群组标题会显示其模型数量。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 QingLong-C：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
         }
       }
     }
