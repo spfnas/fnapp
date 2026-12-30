@@ -27,22 +27,6 @@
       "is_docker": false,
       "service_port": "3430",
       "releases": {
-        "0.1.7959": {
-          "updated_at": "2026-12-29T15:19:27+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7959/magpie-0.1.7959-x86.fpk",
-              "sha256": "6bce61fca6c11558efb2e5006b7272a966ae81d20ae0ee704a8853f8bb1b892f",
-              "size": 58319005
-            },
-            "arm": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.7959/magpie-0.1.7959-arm.fpk",
-              "sha256": "46d133ec8c556e1c9d4443425e4df06e6f1c1ebf6af6e1abda1a879d5c504023",
-              "size": 54336738
-            }
-          },
-          "changelog": "## Bug Fixes\n### Routing\n- The gateway now joins a turn split over multiple messages without duplicating text.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 错误修复\n### 路由\n- 网关现在可以合并分散在多条消息中的轮次，而不会重复文本。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
-        },
         "0.1.8018": {
           "updated_at": "2026-12-30T04:05:49+08:00",
           "packages": {
@@ -74,6 +58,22 @@
             }
           },
           "changelog": "## Improvements\n### Other\n- OIDC issuer signing keys are now fetched over HTTPS to improve security.\n\n## Bug Fixes\n### Other\n- Fixed magpie-image so video IDs are correctly used in request paths.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 改进\n### 其他\n- OIDC 发行方签名密钥现在通过 HTTPS 获取，以提高安全性。\n\n## 错误修复\n### 其他\n- 修复了 magpie-image，使视频 ID 能正确用于请求路径中。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
+        },
+        "0.1.8082": {
+          "updated_at": "2026-12-31T03:40:34+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8082/magpie-0.1.8082-x86.fpk",
+              "sha256": "0b2638b66a3456599f3a3b15270fc07e777045270b7e88ad943d2572167da7da",
+              "size": 60674983
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8082/magpie-0.1.8082-arm.fpk",
+              "sha256": "cea45c2b99f915aea2c73835a1d1271ea342e2cbbf69913b44569c647ac04a46",
+              "size": 56673805
+            }
+          },
+          "changelog": "## Bug Fixes\n### Routing\n- Fixed the gateway so cached token counts stay in sync during chat relays (#11667).\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to LfufuL and zixin947, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 错误修复\n### 路由\n- 修复了网关，使缓存的令牌计数在聊天中继期间保持同步（#11667）。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 LfufuL 和 zixin947：这次更新里有你们的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
         }
       }
     }
