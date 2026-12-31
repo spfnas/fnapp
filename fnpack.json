@@ -27,22 +27,6 @@
       "is_docker": false,
       "service_port": "3430",
       "releases": {
-        "0.1.8055": {
-          "updated_at": "2026-12-30T14:43:14+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8055/magpie-0.1.8055-x86.fpk",
-              "sha256": "8217541400c4346b66b2d8044a2aeaf20b557597f36705bb6a1a1806e383ea09",
-              "size": 58556199
-            },
-            "arm": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8055/magpie-0.1.8055-arm.fpk",
-              "sha256": "2f6484d84c19509bf7f80456cd832149a679ec6537075c3755b1188d68b59815",
-              "size": 54561672
-            }
-          },
-          "changelog": "## Improvements\n### Other\n- OIDC issuer signing keys are now fetched over HTTPS to improve security.\n\n## Bug Fixes\n### Other\n- Fixed magpie-image so video IDs are correctly used in request paths.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 改进\n### 其他\n- OIDC 发行方签名密钥现在通过 HTTPS 获取，以提高安全性。\n\n## 错误修复\n### 其他\n- 修复了 magpie-image，使视频 ID 能正确用于请求路径中。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
-        },
         "0.1.8082": {
           "updated_at": "2026-12-31T03:40:34+08:00",
           "packages": {
@@ -74,6 +58,22 @@
             }
           },
           "changelog": "## Performance Improvements\n### Routing\n- Gateway now draws only once as it opens instead of redrawing for each late answer.\n### Settings\n- Settings now draws the tab it opens on immediately and the other tabs afterwards.\n\n## Bug Fixes\n### Interface\n- Shift+Tab now stays inside a dialog on Linux as well.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 性能改进\n### 路由\n- Gateway 现在在打开时只绘制一次，而不是为每个迟到的回答重新绘制。\n### 设置\n- 设置现在会立即绘制其打开的标签页，其他标签页随后绘制。\n\n## 错误修复\n### 界面\n- Shift+Tab 现在在 Linux 上也会停留在对话框内。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
+        },
+        "0.1.8155": {
+          "updated_at": "2027-01-01T03:57:17+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8155/magpie-0.1.8155-x86.fpk",
+              "sha256": "9a55b55cdf8a2c115910282f023506c9872feb53946798e3f34ecc8d01a99cf9",
+              "size": 60857835
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8155/magpie-0.1.8155-arm.fpk",
+              "sha256": "8254588df45608c6d7ac546fc1cdbc05be517d5ddb1d304a2e5d99dbda1f9ec9",
+              "size": 56840327
+            }
+          },
+          "changelog": "## Improvements\n### Masking\n- Magpie now tells you when CoreML actually recompiles the PII masking model.\n\n## Bug Fixes\n### Routing\n- When Google refuses a picture under its usage policy, magpie no longer sends it to the group's other Gemini accounts. Other vendors' models in the group are still tried; if none takes it, the error comes back at once and Codex stops retrying.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to QingLong-C, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 改进\n### 脱敏\n- Magpie 现在会在 CoreML 实际重新编译 PII 掩码模型时通知你。\n\n## 错误修复\n### 路由\n- Google 按使用政策拒绝一张图片后，magpie 不再拿它去试路由组里的其他 Gemini 账号；组里其他厂商的模型照常会试，都不行就直接返回错误，Codex 也不再反复重试。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 QingLong-C：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
         }
       }
     }
