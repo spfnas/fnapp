@@ -27,22 +27,6 @@
       "is_docker": false,
       "service_port": "3430",
       "releases": {
-        "0.1.8107": {
-          "updated_at": "2026-12-31T14:39:57+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8107/magpie-0.1.8107-x86.fpk",
-              "sha256": "6223a3153394e56e804733bdc03d748e8f9c57b724d1910e9008f39eadfe5454",
-              "size": 60716270
-            },
-            "arm": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8107/magpie-0.1.8107-arm.fpk",
-              "sha256": "4bce8eee4fab0936d1e7aa3c7a17a96a466cd70bfade031f5575c4b8f6cb0c1a",
-              "size": 56713153
-            }
-          },
-          "changelog": "## Performance Improvements\n### Routing\n- Gateway now draws only once as it opens instead of redrawing for each late answer.\n### Settings\n- Settings now draws the tab it opens on immediately and the other tabs afterwards.\n\n## Bug Fixes\n### Interface\n- Shift+Tab now stays inside a dialog on Linux as well.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 性能改进\n### 路由\n- Gateway 现在在打开时只绘制一次，而不是为每个迟到的回答重新绘制。\n### 设置\n- 设置现在会立即绘制其打开的标签页，其他标签页随后绘制。\n\n## 错误修复\n### 界面\n- Shift+Tab 现在在 Linux 上也会停留在对话框内。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
-        },
         "0.1.8155": {
           "updated_at": "2027-01-01T03:57:17+08:00",
           "packages": {
@@ -74,6 +58,22 @@
             }
           },
           "changelog": "## Improvements\n### Routing\n- The moving wire in routing now animates its dashes in consistent counted steps each round.\n### Other\n- The gateway page now shows whether its list changed side by side instead of as two separate texts.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 改进\n### 路由\n- 路由中的移动线现在每一轮都以一致的计数步长对其虚线进行动画处理。\n### 其他\n- 网关页面现在并排显示其列表是否发生了变化，而不是作为两个单独的文本显示。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
+        },
+        "0.1.8229": {
+          "updated_at": "2027-01-02T03:57:47+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8229/magpie-0.1.8229-x86.fpk",
+              "sha256": "e85b8d73c4129f0abb02e882592000e71b86d9b4825a20ccef80d663eaa257f5",
+              "size": 61365308
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8229/magpie-0.1.8229-arm.fpk",
+              "sha256": "98ae690565910e7afa68ab450dbeb1186f902b8cd10e79639107d427127c68a8",
+              "size": 57315429
+            }
+          },
+          "changelog": "## Improvements\n### Masking\n- Chosen projects are now sent unmasked when redaction is enabled (#10565).\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to \\_cutiechi and cutiechi, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 改进\n### 脱敏\n- 启用脱敏后，所选项目现在会以未掩码形式发送（#10565）。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 \\_cutiechi 和 cutiechi：这次更新里有你们的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
         }
       }
     }
