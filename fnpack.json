@@ -27,22 +27,6 @@
       "is_docker": false,
       "service_port": "3430",
       "releases": {
-        "0.1.8082": {
-          "updated_at": "2026-12-31T03:40:34+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8082/magpie-0.1.8082-x86.fpk",
-              "sha256": "0b2638b66a3456599f3a3b15270fc07e777045270b7e88ad943d2572167da7da",
-              "size": 60674983
-            },
-            "arm": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8082/magpie-0.1.8082-arm.fpk",
-              "sha256": "cea45c2b99f915aea2c73835a1d1271ea342e2cbbf69913b44569c647ac04a46",
-              "size": 56673805
-            }
-          },
-          "changelog": "## Bug Fixes\n### Routing\n- Fixed the gateway so cached token counts stay in sync during chat relays (#11667).\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to LfufuL and zixin947, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 错误修复\n### 路由\n- 修复了网关，使缓存的令牌计数在聊天中继期间保持同步（#11667）。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 LfufuL 和 zixin947：这次更新里有你们的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
-        },
         "0.1.8107": {
           "updated_at": "2026-12-31T14:39:57+08:00",
           "packages": {
@@ -74,6 +58,22 @@
             }
           },
           "changelog": "## Improvements\n### Masking\n- Magpie now tells you when CoreML actually recompiles the PII masking model.\n\n## Bug Fixes\n### Routing\n- When Google refuses a picture under its usage policy, magpie no longer sends it to the group's other Gemini accounts. Other vendors' models in the group are still tried; if none takes it, the error comes back at once and Codex stops retrying.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to QingLong-C, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 改进\n### 脱敏\n- Magpie 现在会在 CoreML 实际重新编译 PII 掩码模型时通知你。\n\n## 错误修复\n### 路由\n- Google 按使用政策拒绝一张图片后，magpie 不再拿它去试路由组里的其他 Gemini 账号；组里其他厂商的模型照常会试，都不行就直接返回错误，Codex 也不再反复重试。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 QingLong-C：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
+        },
+        "0.1.8185": {
+          "updated_at": "2027-01-01T15:07:31+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8185/magpie-0.1.8185-x86.fpk",
+              "sha256": "43636a70895dda1f5ede5db022e66721c0c3591147f5fdf65fd149da3a41050e",
+              "size": 61171093
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8185/magpie-0.1.8185-arm.fpk",
+              "sha256": "2e4a564fb83c7933353b86690c71fd0f01b69fdec1a255246758109a68501729",
+              "size": 57123843
+            }
+          },
+          "changelog": "## Improvements\n### Routing\n- The moving wire in routing now animates its dashes in consistent counted steps each round.\n### Other\n- The gateway page now shows whether its list changed side by side instead of as two separate texts.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 改进\n### 路由\n- 路由中的移动线现在每一轮都以一致的计数步长对其虚线进行动画处理。\n### 其他\n- 网关页面现在并排显示其列表是否发生了变化，而不是作为两个单独的文本显示。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
         }
       }
     }
