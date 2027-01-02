@@ -27,22 +27,6 @@
       "is_docker": false,
       "service_port": "3430",
       "releases": {
-        "0.1.8185": {
-          "updated_at": "2027-01-01T15:07:31+08:00",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8185/magpie-0.1.8185-x86.fpk",
-              "sha256": "43636a70895dda1f5ede5db022e66721c0c3591147f5fdf65fd149da3a41050e",
-              "size": 61171093
-            },
-            "arm": {
-              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8185/magpie-0.1.8185-arm.fpk",
-              "sha256": "2e4a564fb83c7933353b86690c71fd0f01b69fdec1a255246758109a68501729",
-              "size": 57123843
-            }
-          },
-          "changelog": "## Improvements\n### Routing\n- The moving wire in routing now animates its dashes in consistent counted steps each round.\n### Other\n- The gateway page now shows whether its list changed side by side instead of as two separate texts.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 改进\n### 路由\n- 路由中的移动线现在每一轮都以一致的计数步长对其虚线进行动画处理。\n### 其他\n- 网关页面现在并排显示其列表是否发生了变化，而不是作为两个单独的文本显示。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。"
-        },
         "0.1.8229": {
           "updated_at": "2027-01-02T03:57:47+08:00",
           "packages": {
@@ -74,6 +58,22 @@
             }
           },
           "changelog": "## Improvements\n### Agents\n- Changing Alma's provider in Magpie now waits up to 15 seconds for an Alma that is slow to answer. If it still doesn't, Magpie says Alma is open but didn't answer in time, not that it isn't running.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to rydieon, ggbdpq and ruiwinder, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 改进\n### Agent\n- 在 Magpie 里改 Alma 的供应商时，现在最多等 15 秒。Alma 开着但没及时答复，会照实写明，不再说成没在运行。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 rydieon、ggbdpq 和 ruiwinder：这次更新里有你们的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
+        },
+        "0.1.8303": {
+          "updated_at": "2027-01-03T02:30:27+08:00",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8303/magpie-0.1.8303-x86.fpk",
+              "sha256": "5e216b65beb4f207f83be09d1bd4bb88db1c738424f05519d6a64a2e06c3eb23",
+              "size": 61616773
+            },
+            "arm": {
+              "download_url": "https://github.com/spfnas/fnapp/releases/download/magpie-0.1.8303/magpie-0.1.8303-arm.fpk",
+              "sha256": "9bbcccc11575e558b1313847b9bc941dfe7a85fae9cb847d36f8a82a3b6a1468",
+              "size": 57560496
+            }
+          },
+          "changelog": "**Urgent release:** Gmail app passwords, mail SMTP codes and random keys without a digit could go to the model vendor unmasked\n\n## Bug Fixes\n### Privacy and safety\n- Privacy masking now finds passwords and keys made of letters alone, which went to the vendor as written before: Gmail's app passwords (also in their four groups), the SMTP codes of QQ Mail and 163, and a random key that happens to have no digit, after a name such as SMTP_PASS, password, API key or Bearer.\n- Words, code's own names, pinyin and example values such as your_api_key_here still go as written, and so does a password made of words.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to Rmosser and Vincent Koc, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n**Urgent release:** Gmail app passwords, mail SMTP codes and random keys without a digit could go to the model vendor unmasked\n\n## 错误修复\n### 隐私与安全\n- 隐私遮盖现在能认出只有字母的密码和密钥，以前它们会原样发给厂商：Gmail 的应用专用密码（包括四个一组的写法）、QQ 邮箱和 163 邮箱的 SMTP 授权码，以及碰巧没有数字的随机密钥，只要前面写着 SMTP_PASS、password、API key、Bearer 之类的名字。\n- 单词、代码里的名字、拼音和 your_api_key_here 这样的示例值仍然原样发送，由单词组成的密码也是。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 Rmosser 和 Vincent Koc：这次更新里有你们的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。"
         }
       }
     }
